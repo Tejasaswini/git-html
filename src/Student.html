@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          background: #f4f7f8;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          height: 100vh;
+        }
+        .form-container {
+          background: #fff;
+          padding: 20px 30px;
+          border-radius: 10px;
+          box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+          width: 400px;
+        }
+        h2 {
+          text-align: center;
+          margin-bottom: 20px;
+          color: #333;
+        }
+        .form-group {
+          margin-bottom: 15px;
+        }
+        label {
+          display: block;
+          margin-bottom: 6px;
+          font-weight: bold;
+        }
+        input, select {
+          width: 100%;
+          padding: 10px;
+          border-radius: 6px;
+          border: 1px solid #ccc;
+          font-size: 14px;
+        }
+        input:focus {
+          outline: none;
+          border-color: #007bff;
+        }
+        .error {
+          color: red;
+          font-size: 12px;
+          display: none;
+        }
+        button {
+          width: 100%;
+          padding: 10px;
+          border: none;
+          background: #007bff;
+          color: white;
+          font-size: 16px;
+          border-radius: 6px;
+          cursor: pointer;
+        }
+        button:hover {
+          background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+<div class="form-container">
+    <h2>Student Registration</h2>
+    <form id="studentForm">
+        <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" required>
+            <span class="error" id="nameError">Name must be at least 3 characters.</span>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required>
+            <span class="error" id="emailError">Enter a valid email address.</span>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age</label>
+            <input type="number" id="age" required>
+            <span class="error" id="ageError">Age must be between 18 and 60.</span>
+        </div>
+
+        <div class="form-group">
+            <label for="course">Course</label>
+            <select id="course" required>
+                <option value="">-- Select Course --</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="M.S.C">M.S.C</option>
+                <option value="M.C.A">M.C.A</option>
+                <option value="M.Tech">M.Tech</option>
+                <option value="MBA">MBA</option>
+                <option value="B.Sc">B.Sc</option>
+            </select>
+            <span class="error" id="courseError">Please select a course.</span>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script>
+    document.getElementById("studentForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let isValid = true;
+
+      // Name validation
+      const name = document.getElementById("name").value.trim();
+      if (name.length < 3) {
+        document.getElementById("nameError").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("nameError").style.display = "none";
+      }
+
+      // Email validation
+      const email = document.getElementById("email").value.trim();
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!email.match(emailPattern)) {
+        document.getElementById("emailError").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("emailError").style.display = "none";
+      }
+
+      // Age validation
+      const age = document.getElementById("age").value;
+      if (age < 18 || age > 60) {
+        document.getElementById("ageError").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("ageError").style.display = "none";
+      }
+
+      // Course validation
+      const course = document.getElementById("course").value;
+      if (course === "") {
+        document.getElementById("courseError").style.display = "block";
+        isValid = false;
+      } else {
+        document.getElementById("courseError").style.display = "none";
+      }
+
+      if (isValid) {
+        alert("🎉 Student Registered Successfully!");
+        document.getElementById("studentForm").reset();
+      }
+    });
+</script>
+</body>
+</html>
